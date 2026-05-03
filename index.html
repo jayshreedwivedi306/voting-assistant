@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARYAA – India Civic Education Portal</title>
+    <meta name="description" content="ARYAA: Your AI guide to the Indian election process. Learn voter registration, polling day steps, EVM security, and your rights.">
+    <link rel="stylesheet" href="style.css?v=12">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ── WELCOME SCREEN ─────────────────────────────────────────── -->
+<div id="welcome-screen" class="view active fullscreen">
+    <div class="welcome-bg-circles">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+    </div>
+    <div class="welcome-card">
+        <div class="flag-strip"><span></span><span></span><span></span></div>
+        <div class="welcome-avatar"><span>🇮🇳</span></div>
+        <h1 class="namaste-title">Namaste <span class="emoji-wave">🙏</span></h1>
+        <p class="namaste-sub">I am <strong>ARYAA</strong> — your companion for India's <em>Festival of Democracy</em>.<br>Every vote is a voice. Let's make yours count.</p>
+        <button id="start-app-btn" class="primary-btn">
+            <i class="fa-solid fa-play"></i> Begin Your Journey
+        </button>
+        <p class="welcome-note"><i class="fa-solid fa-shield-halved"></i> Non-partisan · ECI-aligned · 100% Free</p>
+    </div>
+</div>
+
+<!-- ── MAIN APP ────────────────────────────────────────────────── -->
+<div id="main-app" class="view main-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-flag">🇮🇳</span>
+            <span class="logo-text">ARYAA</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-link active" data-target="dashboard-view">
+                <span class="nav-icon"><i class="fa-solid fa-house"></i></span> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-target="journey-view">
+                <span class="nav-icon"><i class="fa-solid fa-route"></i></span> Voting Journey
+            </a>
+            <a href="#" class="nav-link" data-target="chat-screen">
+                <span class="nav-icon"><i class="fa-solid fa-comment-dots"></i></span> Ask ARYAA
+            </a>
+            <a href="#" class="nav-link" data-target="guide-view">
+                <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span> Voter Guide
+            </a>
+            <a href="#" class="nav-link" data-target="quiz-view">
+                <span class="nav-icon"><i class="fa-solid fa-bullseye"></i></span> Knowledge Quiz
+            </a>
+            <a href="#" class="nav-link" data-target="myths-view">
+                <span class="nav-icon"><i class="fa-solid fa-triangle-exclamation"></i></span> Myths vs Facts
+            </a>
+            <a href="#" class="nav-link" data-target="faqs-view">
+                <span class="nav-icon"><i class="fa-solid fa-circle-question"></i></span> FAQs
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="knowledge-level">
+                <div class="level-header"><i class="fa-solid fa-star"></i> Voter Readiness</div>
+                <div class="level-bar-bg"><div class="level-bar-fill" id="sidebar-progress"></div></div>
+                <div class="level-text" id="sidebar-level">Beginner</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Content Area -->
+    <main class="content-area">
+        <header class="top-nav">
+            <h2 id="page-title">Dashboard</h2>
+            <div class="header-right">
+                <div class="live-status"><span class="status-dot"></span> ECI Data Live</div>
+            </div>
+        </header>
+
+        <div class="views-container">
+
+            <!-- ── DASHBOARD VIEW ──────────────────────── -->
+            <div id="dashboard-view" class="content-view active">
+                <div class="hero">
+                    <h1>Learn. <span class="hero-highlight">Prepare.</span> Vote.</h1>
+                    <p>Everything you need to be 100% ready for the Festival of Democracy.</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="dashboard-card card-green">
+                        <div class="card-title"><span class="card-icon">⭐</span> YOUR VOTING JOURNEY</div>
+                        <div class="progress-info">
+                            <span id="dash-progress-text">0% Complete</span>
+                            <div class="card-progress-bg"><div class="card-progress-fill" id="dash-progress-fill" style="width:0%"></div></div>
+                        </div>
+                        <button class="card-btn-solid" onclick="navigateTo('journey-view')">Start Journey &rarr;</button>
+                    </div>
+                    <div class="dashboard-card card-blue">
+                        <div class="card-title"><span class="card-icon">🎯</span> KNOWLEDGE QUIZ</div>
+                        <p class="card-desc">Test your election readiness in 2 minutes.</p>
+                        <button class="card-btn-outline" onclick="navigateTo('quiz-view')">Take the Quiz</button>
+                    </div>
+                    <div class="dashboard-card card-amber">
+                        <div class="card-title"><span class="card-icon">📖</span> VOTER GUIDE</div>
+                        <p class="card-desc">12 alternative IDs, Form 6, EVM process & more.</p>
+                        <button class="card-btn-amber" onclick="navigateTo('guide-view')">Open Guide</button>
+                    </div>
+                    <div class="dashboard-card card-teal">
+                        <div class="card-title"><span class="card-icon">✅</span> MY CHECKLIST</div>
+                        <ul class="checklist" id="dash-checklist">
+                            <li class="done" id="chk-registered"><i class="fa-solid fa-square-check"></i> Registered to Vote</li>
+                            <li id="chk-verified"><i class="fa-regular fa-square"></i> Name in Voter List</li>
+                            <li id="chk-id"><i class="fa-regular fa-square"></i> Valid ID Ready</li>
+                            <li id="chk-booth"><i class="fa-regular fa-square"></i> Know My Polling Booth</li>
+                        </ul>
+                        <div class="checklist-note">Tap each step to mark it done and build your readiness score automatically.</div>
+                        <button class="card-btn-outline checklist-reset-btn" onclick="resetChecklist()">Reset Checklist</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── VOTING JOURNEY VIEW ─────────────────── -->
+            <div id="journey-view" class="content-view">
+                <div class="section-header">
+                    <h2>Your 5-Step Voting Journey</h2>
+                    <p>Follow these steps to become a fully prepared voter.</p>
+                </div>
+                <div class="journey-steps">
+                    <div class="journey-step">
+                        <div class="step-number">1</div>
+                        <div class="step-body">
+                            <h3>Check Eligibility</h3>
+                            <p>You must be <strong>18+ years old</strong> and an Indian citizen. NRIs can also register under special provisions.</p>
+                            <div class="step-tag">✅ Required first step</div>
+                        </div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="step-number">2</div>
+                        <div class="step-body">
+                            <h3>Register as a Voter</h3>
+                            <p>Fill <strong>Form 6</strong> on <a href="https://voters.eci.gov.in" target="_blank">voters.eci.gov.in</a> or the <strong>Voter Helpline App</strong>. Upload your photo, age proof, and address proof.</p>
+                            <div class="step-tag">📝 Form 6</div>
+                        </div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="step-number">3</div>
+                        <div class="step-body">
+                            <h3>Verify Your Name</h3>
+                            <p>Check your name on the electoral roll at <a href="https://electoralsearch.eci.gov.in" target="_blank">electoralsearch.eci.gov.in</a> before election day.</p>
+                            <div class="step-tag">🔍 Verify at ECI Portal</div>
+                        </div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="step-number">4</div>
+                        <div class="step-body">
+                            <h3>Find Your Polling Booth</h3>
+                            <p>Use the ECI portal or search <strong>"Find my polling station near me"</strong> on Google Maps. Note the booth number and address.</p>
+                            <div class="step-tag">📍 Google Maps / ECI</div>
+                        </div>
+                    </div>
+                    <div class="journey-step">
+                        <div class="step-number">5</div>
+                        <div class="step-body">
+                            <h3>Vote on Election Day</h3>
+                            <p>Carry a valid ID, go to your booth, follow the <strong>4-step booth process</strong>, and press the EVM button. Verify your VVPAT slip.</p>
+                            <div class="step-tag">🗳️ Your right. Your duty.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── ASK ARYAA (CHAT) VIEW ───────────────── -->
+            <div id="chat-screen" class="content-view">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="bot-info">
+                            <div class="bot-avatar"><div class="online-indicator"></div></div>
+                            <div class="bot-details">
+                                <h3>ARYAA <span class="verified-badge"><i class="fa-solid fa-circle-check"></i></span></h3>
+                                <span class="bot-status">ECI-Aligned · Always Neutral</span>
+                            </div>
+                        </div>
+                        <button id="reset-btn" class="icon-btn" title="Restart Chat"><i class="fa-solid fa-arrow-rotate-right"></i></button>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar-text" id="progress-text">[🇮🇳░░░░░░░░░░] 0% Vote-Ready</div>
+                        <div class="progress-bar-wrapper"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+                    </div>
+                    <div class="chat-messages" id="chat-messages"></div>
+                    <div class="chat-input-area">
+                        <div class="quick-replies-container"><div class="quick-replies" id="quick-replies"></div></div>
+                        <div class="input-box-wrapper">
+                            <input type="text" id="user-input" placeholder="Ask ARYAA about registration, voting, EVM..." autocomplete="off">
+                            <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── VOTER GUIDE VIEW ────────────────────── -->
+            <div id="guide-view" class="content-view">
+                <div class="section-header">
+                    <h2>Official Voter Guide</h2>
+                    <p>Based on Election Commission of India (ECI) guidelines.</p>
+                </div>
+                <div class="guide-grid">
+                    <div class="guide-card">
+                        <div class="guide-card-icon">📋</div>
+                        <h3>Registration (Form 6)</h3>
+                        <ul>
+                            <li>Visit <strong>voters.eci.gov.in</strong> or Voter Helpline App</li>
+                            <li>Fill Form 6 for new registration</li>
+                            <li>Attach: Photo + Age Proof + Address Proof</li>
+                            <li>Track status on NVSP portal</li>
+                        </ul>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-card-icon">🆔</div>
+                        <h3>12 Valid ID Proofs at Booth</h3>
+                        <ul>
+                            <li>Aadhaar Card</li>
+                            <li>PAN Card</li>
+                            <li>Driving Licence</li>
+                            <li>Passport / MNREGA Job Card</li>
+                            <li>Bank / Post Office Passbook</li>
+                            <li>Health Insurance Smart Card</li>
+                            <li>Pension Document with Photo</li>
+                            <li>Service ID (Govt. Employees)</li>
+                            <li>MP / MLA / MLC ID Card</li>
+                            <li>Smart Card by RGI</li>
+                            <li>Unique Disability ID</li>
+                            <li>e-EPIC (Digital Voter ID)</li>
+                        </ul>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-card-icon">🗳️</div>
+                        <h3>Inside the Polling Booth</h3>
+                        <ul>
+                            <li><strong>Step 1:</strong> ID Verification by officer</li>
+                            <li><strong>Step 2:</strong> Ink mark on left index finger</li>
+                            <li><strong>Step 3:</strong> Register signature in register</li>
+                            <li><strong>Step 4:</strong> Press EVM button → Verify VVPAT slip (7 sec)</li>
+                        </ul>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-card-icon">🔒</div>
+                        <h3>EVM Security</h3>
+                        <ul>
+                            <li>Fully standalone — no internet, no Bluetooth</li>
+                            <li>VVPAT prints a paper slip for verification</li>
+                            <li>3-tier administrative checks before use</li>
+                            <li>Manufactured only by ECIL & BEL</li>
+                        </ul>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-card-icon">🗓️</div>
+                        <h3>Address Change / Correction</h3>
+                        <ul>
+                            <li>Use <strong>Form 8</strong> for address change</li>
+                            <li>Use <strong>Form 8A</strong> for name correction</li>
+                            <li>Submit at BLO office or ECI portal</li>
+                        </ul>
+                    </div>
+                    <div class="guide-card">
+                        <div class="guide-card-icon">⭕</div>
+                        <h3>NOTA – Your Right</h3>
+                        <ul>
+                            <li>"None of the Above" option on EVM</li>
+                            <li>Records your dissatisfaction formally</li>
+                            <li>Your vote stays completely secret</li>
+                            <li>No penalty for choosing NOTA</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── KNOWLEDGE QUIZ VIEW ─────────────────── -->
+            <div id="quiz-view" class="content-view">
+                <div class="section-header">
+                    <h2>Voter Readiness Quiz</h2>
+                    <p>5 questions to test your civic knowledge. Take the challenge!</p>
+                </div>
+                <div class="quiz-shell" id="quiz-shell">
+                    <div class="quiz-start-card" id="quiz-start">
+                        <div class="quiz-emoji">🎯</div>
+                        <h3>Are you vote-ready?</h3>
+                        <p>5 quick questions based on ECI guidelines. Takes less than 2 minutes.</p>
+                        <button class="primary-btn" onclick="startQuizMode()">Start Quiz</button>
+                    </div>
+                    <div id="quiz-active" style="display:none">
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-prog-fill" id="quiz-prog-fill"></div>
+                        </div>
+                        <div class="quiz-question-count" id="quiz-q-count">Question 1 of 5</div>
+                        <div class="quiz-card" id="quiz-card">
+                            <div class="quiz-question" id="quiz-q-text"></div>
+                            <div class="quiz-options" id="quiz-options"></div>
+                        </div>
+                        <div class="quiz-feedback" id="quiz-feedback"></div>
+                    </div>
+                    <div id="quiz-result" style="display:none">
+                        <div class="quiz-result-card">
+                            <div class="quiz-score-circle" id="quiz-score-display">0/5</div>
+                            <h3 id="quiz-result-title">Your Result</h3>
+                            <p id="quiz-result-msg"></p>
+                            <button class="primary-btn" onclick="resetQuiz()">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── MYTHS VS FACTS VIEW ─────────────────── -->
+            <div id="myths-view" class="content-view">
+                <div class="section-header">
+                    <h2>Myths vs Facts</h2>
+                    <p>Clearing common election misconceptions with official ECI data.</p>
+                </div>
+                <div class="myths-list">
+                    <div class="myth-card">
+                        <div class="myth-half myth">
+                            <span class="myth-label">❌ MYTH</span>
+                            <p>EVMs can be hacked via Bluetooth or internet.</p>
+                        </div>
+                        <div class="myth-half fact">
+                            <span class="myth-label">✅ FACT</span>
+                            <p>EVMs are standalone devices with no network connectivity. They have never been connected to internet or Bluetooth.</p>
+                        </div>
+                    </div>
+                    <div class="myth-card">
+                        <div class="myth-half myth">
+                            <span class="myth-label">❌ MYTH</span>
+                            <p>You cannot vote if you lost your Voter ID card.</p>
+                        </div>
+                        <div class="myth-half fact">
+                            <span class="myth-label">✅ FACT</span>
+                            <p>You can use any of 12 ECI-approved IDs (Aadhaar, PAN, Driving Licence, Passport, etc.) if your name is in the electoral roll.</p>
+                        </div>
+                    </div>
+                    <div class="myth-card">
+                        <div class="myth-half myth">
+                            <span class="myth-label">❌ MYTH</span>
+                            <p>Voting is compulsory; you will be penalized for not voting.</p>
+                        </div>
+                        <div class="myth-half fact">
+                            <span class="myth-label">✅ FACT</span>
+                            <p>Voting is a fundamental right, not a legal obligation in India (except in a few local body elections in Gujarat).</p>
+                        </div>
+                    </div>
+                    <div class="myth-card">
+                        <div class="myth-half myth">
+                            <span class="myth-label">❌ MYTH</span>
+                            <p>Choosing NOTA is a wasted vote.</p>
+                        </div>
+                        <div class="myth-half fact">
+                            <span class="myth-label">✅ FACT</span>
+                            <p>NOTA is a valid, formal expression of dissatisfaction. It is recorded officially and contributes to electoral data analysis.</p>
+                        </div>
+                    </div>
+                    <div class="myth-card">
+                        <div class="myth-half myth">
+                            <span class="myth-label">❌ MYTH</span>
+                            <p>Your vote is not secret — someone can find out who you voted for.</p>
+                        </div>
+                        <div class="myth-half fact">
+                            <span class="myth-label">✅ FACT</span>
+                            <p>The EVM records only the total count per candidate. Individual voter choices are never recorded, stored, or traceable.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── FAQs VIEW ───────────────────────────── -->
+            <div id="faqs-view" class="content-view">
+                <div class="section-header">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Quick answers to the most common election questions.</p>
+                </div>
+                <div class="faq-list" id="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">What is the minimum age to vote in India? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-a">You must be <strong>18 years or older</strong> on the qualifying date (January 1 of the year of revision of electoral rolls) to register as a voter.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">How do I register as a new voter? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-a">Fill <strong>Form 6</strong> online at <strong>voters.eci.gov.in</strong> or through the Voter Helpline App. Submit photo, age proof, and address proof. You can also submit at your local Electoral Registration Officer (ERO) office.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">I shifted to a new city. What do I do? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-a">Submit <strong>Form 8</strong> for address transfer on the ECI portal. Note: You can vote in only ONE constituency. Voting in two places is a punishable offense.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">How do I find my polling booth? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-a">Visit <strong>electoralsearch.eci.gov.in</strong> and enter your name or EPIC number. Your polling station details will appear. You can also search Google Maps for "Find my polling station."</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">What is VVPAT and why does it matter? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-a">VVPAT (Voter Verifiable Paper Audit Trail) is a machine attached to the EVM that prints a paper slip for <strong>7 seconds</strong> showing the candidate symbol you voted for, allowing you to verify your vote was recorded correctly.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">Can I vote if my name is not in the voter list? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-a">No. Your name must be in the electoral roll to cast a regular vote. However, you may cast a <strong>Tendered Vote</strong> if you believe your vote was fraudulently cast — this is recorded separately and investigated.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">What is the KYC (Know Your Candidate) App? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-a">The KYC App (available on ECI website) lets you view a candidate's criminal antecedents, assets, liabilities, and educational qualifications as declared in their nomination affidavit.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" onclick="toggleFaq(this)">What is NOTA? <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="faq-a"><strong>NOTA</strong> (None of the Above) is the last option on the EVM ballot. It allows you to formally register that you find none of the candidates satisfactory. It is a valid, secret, and officially recorded choice.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /views-container -->
+    </main>
+</div><!-- /main-app -->
+
+<script src="app.js?v=12"></script>
+</body>
+</html>
